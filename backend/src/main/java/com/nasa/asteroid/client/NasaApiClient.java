@@ -4,6 +4,7 @@ import com.nasa.asteroid.dto.NasaNeoWsResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.cache.annotation.Cacheable;
 
 @Component
 public class NasaApiClient {
@@ -20,6 +21,7 @@ public class NasaApiClient {
         this.apiKey = apiKey;
     }
 
+    @Cacheable(value = "asteroid-feed", key = "#startDate + '-' + #endDate")
     public NasaNeoWsResponse getAsteroidsByDateRange(String startDate, String endDate) {
         return restClient.get()
                 .uri(baseUrl + "feed?start_date={startDate}&end_date={endDate}&api_key={apiKey}", 

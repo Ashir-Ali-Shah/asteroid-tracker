@@ -6,7 +6,6 @@ import com.nasa.asteroid.dto.CloseApproachDto;
 import com.nasa.asteroid.dto.DiameterRangeDto;
 import com.nasa.asteroid.dto.NasaNeoWsResponse;
 import com.nasa.asteroid.strategy.AsteroidFilterStrategy;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -22,7 +21,6 @@ public class AsteroidService {
         this.nasaApiClient = nasaApiClient;
     }
 
-    @Cacheable(value = "asteroid-feed", key = "#startDate + '-' + #endDate")
     public List<AsteroidDto> getAsteroids(String startDate, String endDate, List<AsteroidFilterStrategy> filters) {
         NasaNeoWsResponse response = nasaApiClient.getAsteroidsByDateRange(startDate, endDate);
         List<AsteroidDto> allAsteroids = mapResponseToDto(response);
