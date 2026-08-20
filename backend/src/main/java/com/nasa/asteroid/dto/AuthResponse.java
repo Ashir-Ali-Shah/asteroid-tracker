@@ -2,5 +2,6 @@ package com.nasa.asteroid.dto;
 
 public record AuthResponse(
     String token,
-    String username
+    String username,
+    boolean requiresVerification
 ) {}
