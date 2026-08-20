@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: asteroid-tracker-backend
+  datasource:
+    url: jdbc:h2:mem:asteroiddb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 10
+      keepalive-time: 30000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+nasa:
+  api:
+    base-url: https://api.nasa.gov/neo/rest/v1/
+    key: ${NASA_API_KEY:X5KTuY2h90zXeeLlxKdZGfPrvfyiuUc0l0R8HmtQ}
+
+server:
+  port: 8081
+  servlet:
+    context-path: /
+
+logging:
+  level:
+    com.nasa.asteroid: DEBUG
